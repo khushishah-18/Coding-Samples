@@ -82,26 +82,20 @@ irf_datafinal <- data.frame(
   lower_datafinal = lower_datafinal,
   upper_datafinal = upper_datafinal)
 
-# Responses are negated to show a rate cut; y-axis labels are shifted by a
-# constant baseline (1.6)
+# Responses are negated to show a rate cut
 ggplot(irf_datafinal, aes(x = n_aheaddf)) +
   geom_ribbon(aes(ymin = -upper_datafinal, ymax = -lower_datafinal),
               fill = "#faab5c", alpha = 0.2) +
   geom_line(aes(y = -irf_datafinal), color = "orange") +
   labs(title = "Impulse Response Function with Impulse (Interest Rates)",
        x = "Quarters",
-       y = "CPI") +
+       y = "Response of CPI") +
   geom_hline(yintercept = 0, linetype = "dashed", color = "black") +
   scale_x_continuous(breaks = seq(0, 12, by = 2),
                      labels = c("2024Q2", "2024Q4", "2025Q2", "2025Q4",
                                 "2026Q2", "2026Q4", "2027Q2"),
                      expand = expansion(add = c(0, 0))) +
-  scale_y_continuous(
-    breaks = seq(-1, 1, by = 0.25),
-    labels = function(x) {
-      1.6 + x
-    }
-  ) +
+  scale_y_continuous(breaks = seq(-1, 1, by = 0.25)) +
   theme_bw() +
   theme(plot.title = element_text(hjust = 0.5, size = 10),
         panel.grid = element_blank(),

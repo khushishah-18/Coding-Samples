@@ -24,7 +24,11 @@ Did the legalization of recreational cannabis in Canada in 2018 causally affect 
 
 ## Results
 
-Canada's gap relative to its synthetic control (USD per hour worked) was small and mixed in sign across the post-treatment years: -0.31 (2019), +2.66 (2020), +0.42 (2021), +0.60 (2022) and -0.43 (2023). None of these is unusual relative to the placebo distribution (one-sided placebo p-values between 0.31 and 0.86), so the analysis does not provide evidence of an effect on aggregate productivity. The post-treatment period is short, which limits what the method can detect.
+Canada's gap relative to its synthetic control (USD per hour worked) was small and mixed in sign across the post-treatment years: -0.31 (2019), +2.66 (2020), +0.42 (2021), +0.60 (2022) and -0.43 (2023). None of these is unusual relative to the placebo distribution (one-sided placebo p-values between 0.44 and 0.78), so the analysis does not provide evidence of an effect on aggregate productivity. The post-treatment period is short, which limits what the method can detect.
+
+![Gap in labour productivity between Canada and its synthetic control, 1997 to 2023](figures/canada_gap.png)
+
+**Difference from the paper:** in the submitted paper and full notebook, the placebo tests match donor countries on productivity only. This version matches them on the same three predictors as Canada and counts Canada in the p-value. The p-values therefore differ from the paper's, but the conclusion is the same.
 
 ## Files
 
@@ -32,6 +36,7 @@ Canada's gap relative to its synthetic control (USD per hour worked) was small a
 |---|---|
 | `SCM - Cannabis (sample).ipynb` | Shortened notebook: data preparation, synthetic control estimation, treatment effects, and placebo inference |
 | `scm_dataset.csv` | Dataset used in the analysis |
+| `ECON 526 - SCM Cannabis.pdf` | Final submitted paper |
 
 ## Running the notebook
 

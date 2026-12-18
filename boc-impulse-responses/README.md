@@ -2,7 +2,7 @@
 
 R code from our team's work in the Bank of Canada Governor's Challenge (September to November 2024, York University). The script estimates how Canadian CPI, real GDP and unemployment respond to an interest rate shock using local projections, and plots the responses to a 25 basis point rate cut.
 
-> This folder is a shortened version of the project. The full repository, including the dataset-construction script and plots with superimposed confidence bands, is here: https://github.com/khushishah-18/Bank-of-Canada
+> This folder is a shortened version of the project. The full repository, including the dataset-construction script and plots with superimposed confidence bands, is here: https://github.com/khushishah-18/Bank-of-Canada-Governor-s-Challenge-
 
 ## What the code does
 
@@ -23,4 +23,4 @@ Install the packages with `install.packages(c("tidyverse", "lpirfs", "ggview"))`
 
 ## Note
 
-This is shared for demonstration purposes and does not present the final results or the final version of the code and data used in the competition. It is a working version of the script, not a cleaned-up pipeline.
+This is a working version of the competition script, not the final code, data or results.

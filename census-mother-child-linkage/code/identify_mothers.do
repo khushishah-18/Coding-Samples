@@ -245,11 +245,13 @@ di "$S_TIME $S_DATE"
 
 	drop is_biochild
 
-	** Creating an indicator, "bio_mom", if a woman has only biological children
+	** Creating an indicator, "bio_mom", for mothers with at least
+	** one biological child in the household and no step/adopted children
+	** (0 for everyone else, including men, children and childless women)
 	
 	egen total_stepmom_roles = rowtotal(mother_v2_0 mother_v2_1 mother_v2_2 mother_v2_3 mother_v2_4 mother_v2_5 mother_v2_6 mother_v2_7 mother_v2_8 mother_v2_9 mother_v2_10 mother_v2_11 mother_v2_12 mother_v2_13 mother_v2_14 mother_v2_15)
 
-	gen bio_mom = (total_stepmom_roles == 0)
+	gen bio_mom = (!missing(eldch_bio) & total_stepmom_roles == 0)
 
 	drop total_stepmom_roles
 
@@ -284,6 +286,8 @@ di "$S_TIME $S_DATE"
     save "$datdir/mothers_`y'.dta", replace
 
 	}
+
+	log close
 
 	}
 
